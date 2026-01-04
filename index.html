@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liam Pryor | Legacy & Logistics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Awesome for Camel Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Crimson Text"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        iu: {
+                            crimson: '#990000',
+                            dark: '#7A0000',
+                            cream: '#FDFCF5',
+                            gold: '#EEEDEB',
+                            slate: '#334155'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'slide-up': 'slideUp 1s ease-out forwards',
+                        'morph': 'morph 8s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FDFCF5; color: #334155; }
+        .dossier-border { border-left: 1px solid #e5e5e5; }
+        .chapter-marker {
+            position: absolute; left: -17px; top: 0; width: 34px; height: 34px;
+            background: #FDFCF5; border: 2px solid #990000; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: #990000; font-family: 'Lato', sans-serif;
+            font-size: 14px; z-index: 10;
+        }
+        
+        /* Camel to Truck Animation Styles */
+        .transformation-stage {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .transform-icon {
+            position: absolute;
+            font-size: 3rem;
+            color: #EEEDEB;
+            opacity: 0;
+            transition: all 1s ease-in-out;
+            transform: scale(0.8);
+        }
+
+        /* Animation Sequence */
+        .transform-icon:nth-child(1) { animation: cycle1 12s infinite; } /* Camel */
+        .transform-icon:nth-child(2) { animation: cycle2 12s infinite; } /* Map/Silk Road */
+        .transform-icon:nth-child(3) { animation: cycle3 12s infinite; } /* Truck */
+        .transform-icon:nth-child(4) { animation: cycle4 12s infinite; } /* Autonomous/Chip */
+
+        @keyframes cycle1 { 0%, 20% { opacity: 1; transform: scale(1); } 25%, 100% { opacity: 0; transform: scale(0.8); } }
+        @keyframes cycle2 { 0%, 20% { opacity: 0; transform: scale(0.8); } 25%, 45% { opacity: 1; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(0.8); } }
+        @keyframes cycle3 { 0%, 45% { opacity: 0; transform: scale(0.8); } 50%, 70% { opacity: 1; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(0.8); } }
+        @keyframes cycle4 { 0%, 70% { opacity: 0; transform: scale(0.8); } 75%, 95% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.8); } }
+
+        html { scroll-padding-top: 2rem; }
+    </style>
+</head>
+<body class="antialiased selection:bg-iu-crimson selection:text-white">
+
+    <div class="min-h-screen flex flex-col lg:flex-row max-w-7xl mx-auto border-x border-slate-200 bg-white shadow-2xl my-0 lg:my-8">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-full lg:w-72 bg-iu-crimson text-white flex-shrink-0 lg:fixed lg:h-[calc(100vh-4rem)] lg:my-0 top-0 lg:top-8 z-50 overflow-y-auto">
+            <div class="p-8 h-full flex flex-col justify-between min-h-[500px]">
+                <div>
+                    <div class="mb-10">
+                        <h1 class="font-serif text-3xl font-bold leading-none mb-2">Liam Pryor</h1>
+                        <p class="text-iu-gold opacity-90 text-sm uppercase tracking-widest">Executive Portfolio</p>
+                        <div class="w-12 h-1 bg-white mt-4"></div>
+                    </div>
+
+                    <nav class="space-y-4">
+                        <a href="#hero" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> The Vision
+                        </a>
+                        <a href="#origin" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> Origin & Purpose
+                        </a>
+                        <a href="#legacy" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> Why I Fight
+                        </a>
+                        <a href="#leadership" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> Leadership Foundations
+                        </a>
+                        <a href="#strategy" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> Strategic Insights
+                        </a>
+                        <a href="#roadmap" class="block text-white/80 hover:text-white hover:translate-x-2 transition-all font-sans text-sm uppercase tracking-wide flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span> Future Roadmap
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="mt-12 lg:mt-0 pt-8 border-t border-white/20">
+                    <p class="text-xs text-white/60 mb-2 font-sans tracking-wider">CONTACT</p>
+                    <a href="mailto:Liampryo@iu.edu" class="block font-serif text-lg hover:underline mb-1">Liampryo@iu.edu</a>
+                    <div class="flex gap-4 mt-6">
+                        <a href="https://www.linkedin.com/in/liam-f-pryor/" target="_blank" class="text-white/80 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 lg:ml-72 bg-white min-h-screen">
+            
+            <!-- HERO SECTION -->
+            <section id="hero" class="relative bg-slate-900 overflow-hidden">
+                <!-- Background Image -->
+                <div class="absolute inset-0 opacity-40 bg-[url('https://res.cloudinary.com/hdiglobal/image/upload/f_auto,dpr_auto,q_auto,fl_progressive/w_2102,h_1314,x_2,y_0,c_crop/productioncms12/episerver/02cbf664-c333-4fee-9d91-cddaed482454/istock-1127822663.jpg')] bg-cover bg-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/40"></div>
+
+                <div class="relative z-10 max-w-5xl mx-auto px-8 py-20 md:py-24 flex flex-col md:flex-row items-center gap-10">
+                    <!-- Headshot -->
+                    <div class="shrink-0 animate-fade-in order-2 md:order-1">
+                        <div class="w-48 h-48 md:w-56 md:h-56 rounded-full border-4 border-iu-crimson shadow-2xl overflow-hidden relative group">
+                             <img src="https://i.postimg.cc/d3wmsx7j/Headshot-Square.jpg" alt="Liam Pryor" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                    </div>
+
+                    <!-- Text & Animation -->
+                    <div class="text-center md:text-left animate-slide-up order-1 md:order-2 flex-1">
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-4">
+                                <span class="inline-block px-3 py-1 bg-iu-crimson text-white text-xs font-bold uppercase tracking-widest shadow-md">Kelley School of Business '27</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-white tracking-tight">The Human Connector</h2>
+                        <p class="text-lg md:text-xl text-slate-200 font-serif italic leading-relaxed max-w-2xl mb-8">
+                            "Bridging the gap between the ancient Silk Road and the future of Autonomous Logistics."
+                        </p>
+                        
+                        <!-- Camel To Truck Transformation -->
+                        <div class="flex flex-col md:items-start items-center">
+                            <div class="text-white/50 text-xs uppercase tracking-widest mb-2">Evolution of Movement</div>
+                            <div class="transformation-stage border border-white/10 rounded-full bg-white/5 backdrop-blur-sm">
+                                <div class="transform-icon"><i class="fa-solid fa-camel"></i></div> <!-- Camel -->
+                                <div class="transform-icon"><i class="fa-solid fa-map-location-dot"></i></div> <!-- Silk Road Map -->
+                                <div class="transform-icon"><i class="fa-solid fa-truck-fast"></i></div> <!-- Truck -->
+                                <div class="transform-icon"><i class="fa-solid fa-robot"></i></div> <!-- Autonomous -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="p-8 md:p-16 max-w-4xl mx-auto">
+                
+                 <!-- SECTION 0: ORIGIN & SILK ROAD (Restored Story) -->
+                 <section id="origin" class="mb-24 scroll-mt-24">
+                    <div class="flex items-end gap-4 mb-8 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">01</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Origin & Purpose</h3>
+                    </div>
+
+                    <div class="prose prose-lg prose-slate text-slate-700 font-serif leading-relaxed max-w-none">
+                        <p class="first-letter:text-5xl first-letter:font-serif first-letter:text-iu-crimson first-letter:float-left first-letter:mr-3 first-letter:mt-[-6px]">
+                            <span class="font-bold text-iu-crimson uppercase tracking-wider text-sm font-sans block mb-1">The Silk Road Inspiration</span>
+                            I have always been fascinated by the building of civilizations, particularly the story of the <strong>Silk Road</strong>. To me, it wasn't just a trade route; it was the world's first global network. It allowed products to reach from the western point of Europe to the Eastern end of Asia, but its true power lay in the <strong>distribution of Cultures and Ideas</strong>.
+                        </p>
+                        <p>
+                            This vast exchange elevated the standard of living for millions and connected humanity in unprecedented ways. As someone who grew up in the melting pot of the world, <strong>New York</strong>, I have witnessed firsthand the power of diversified viewpoints and tastes. 
+                        </p>
+                        <div class="my-8 p-6 bg-slate-50 border-l-4 border-iu-crimson shadow-sm">
+                            <h4 class="font-bold text-slate-900 mb-2 font-sans text-sm uppercase tracking-wide">My Mission</h4>
+                            <p class="italic text-slate-700 font-serif text-lg">
+                                "I want to further that spread. My goal is to impact the <strong>global economy of scale</strong>, enhancing the ability for people to experience new things. I am building the modern infrastructure, through autonomous logistics, that will serve as the next Silk Road, connecting cultures and optimizing the flow of the world."
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 1: THE LEGACY (WHY I FIGHT) -->
+                <section id="legacy" class="mb-24 scroll-mt-24">
+                    <div class="flex items-end gap-4 mb-8 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">02</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Why I Fight: A Legacy of Service</h3>
+                    </div>
+
+                    <div class="prose prose-lg prose-slate text-slate-700 font-serif leading-relaxed max-w-none">
+                        <p>
+                            My motivation is forged in history. Both of my grandfathers served in the Military, one of them forging his birth certificate to fight in Vietnam at just 16 years old. They didn't talk much about their time overseas, but their work ethic spoke volumes.
+                        </p>
+                        <p>
+                            Upon returning to the States, they built careers through sheer grit. one opening his own batting cages, the other becoming a <strong>Long-Haul Trucker</strong>. They were the backbone of the American economy.
+                        </p>
+                        <p>
+                            Tragically, we lost my grandfather, Edward Kenna, to the long-term effects of Agent Orange, a battle he fought silently for years. He told me stories that were fascinating to a child, but I know now were traumatic to him.
+                        </p>
+                        <p class="font-bold text-iu-crimson mt-4">
+                            "They fought their battles overseas and on the road. My battle is here. I am prepared to face the unexpected challenges of the supply chain, building systems that protect the people who move our world, so no one has to pay the physical price my grandfather did."
+                        </p>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: LEADERSHIP FOUNDATIONS -->
+                <section id="leadership" class="mb-24 scroll-mt-24">
+                    <div class="flex items-end gap-4 mb-12 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">03</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Leadership Foundations</h3>
+                    </div>
+
+                    <div class="relative dossier-border ml-4 space-y-16">
+                        
+                        <!-- Story 1: Discipline -->
+                        <div class="relative pl-12 group">
+                            <div class="chapter-marker group-hover:bg-iu-crimson group-hover:text-white transition-colors">I</div>
+                            <h4 class="font-bold text-xl text-slate-900 font-serif">The Discipline of Command</h4>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-3 font-sans tracking-wide">Swim Captain & "Early is On Time"</p>
+                            <p class="text-slate-700 font-serif leading-relaxed">
+                                <em>"Early is on time, on time is late, and late is unacceptable."</em> - Coach Anne Sullivan.<br>
+                                As a two-sport captain (Swim & Track), I internalized this doctrine. Leading a swim team revealed that even individual performers rely on the ecosystem. If the team morale breaks, the individual fails. In Operations, this translates directly: a single autonomous truck cannot succeed without a supportive, disciplined network behind it.
+                            </p>
+                        </div>
+
+                        <!-- Story 2: Resilience -->
+                        <div class="relative pl-12 group">
+                            <div class="chapter-marker group-hover:bg-iu-crimson group-hover:text-white transition-colors">II</div>
+                            <h4 class="font-bold text-xl text-slate-900 font-serif">Resilience in Action</h4>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-3 font-sans tracking-wide">The "Rats in the Mats" Incident</p>
+                            <p class="text-slate-700 font-serif leading-relaxed">
+                                I discovered a talent for Pole Vaulting, clearing 8 feet on my third try. Eager to master it, I signed up for a summer camp—only to have it canceled because rats had infested the landing mats. It was absurd, but instructive. In logistics, "rats in the mats" are the unforeseen delays. You cannot control the chaos, only your preparation. I spent that summer cross-training and returned stronger.
+                            </p>
+                        </div>
+                        
+                        <!-- Story 3: Morale -->
+                        <div class="relative pl-12 group">
+                            <div class="chapter-marker group-hover:bg-iu-crimson group-hover:text-white transition-colors">III</div>
+                            <h4 class="font-bold text-xl text-slate-900 font-serif">Culture as Strategy</h4>
+                            <p class="text-xs font-bold text-slate-500 uppercase mb-3 font-sans tracking-wide">Lifeguarding & The Giant Bubble Bath</p>
+                            <p class="text-slate-700 font-serif leading-relaxed">
+                                On the last day of the pool season, morale was low. I decided to turn the closing shift into an event: a relay race down the slide that turned into a giant bubble bath and a staff vs lifeguards water polo match. It taught me that high performance comes from high morale. A happy workforce is an efficient workforce.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: STRATEGIC INSIGHTS -->
+                <section id="strategy" class="mb-24 scroll-mt-24">
+                    <div class="flex items-end gap-4 mb-8 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">04</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Strategic Insights (IU Era)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Insight 1 -->
+                        <div class="bg-white border border-slate-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-4 text-iu-crimson">
+                                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                                <span class="font-bold font-sans text-xs uppercase tracking-widest">Generative AI</span>
+                            </div>
+                            <h4 class="font-serif text-xl font-bold mb-3 text-slate-900">The "Yes Man" Paradox</h4>
+                            <p class="text-sm text-slate-600 font-serif leading-relaxed">
+                                AI is designed to be helpful, often confirming user bias rather than challenging it. In supply chain decision-making, this is dangerous. My research emphasizes <strong>"Human-in-the-loop"</strong> systems where AI handles data processing, but humans provide the critical "No" to prevent cascading errors.
+                            </p>
+                        </div>
+                        
+                        <!-- Insight 2 -->
+                        <div class="bg-white border border-slate-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-3 mb-4 text-iu-crimson">
+                                <i data-lucide="globe" class="w-6 h-6"></i>
+                                <span class="font-bold font-sans text-xs uppercase tracking-widest">Global Economics</span>
+                            </div>
+                            <h4 class="font-serif text-xl font-bold mb-3 text-slate-900">China & The WTO</h4>
+                            <p class="text-sm text-slate-600 font-serif leading-relaxed">
+                                Studying the post-WTO explosion of Chinese manufacturing highlighted the fragility of global trade. A supply chain is a relay race; if the global leg trips, the local leg fails. I focus on fortifying the <strong>"Last Mile"</strong> to absorb these global shocks.
+                            </p>
+                        </div>
+
+                        <!-- Insight 3: Full Width -->
+                        <div class="bg-iu-slate text-slate-800 border border-slate-200 bg-slate-50 p-8 shadow-sm md:col-span-2 relative overflow-hidden">
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-3 mb-4 text-iu-crimson">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                    <span class="font-bold font-sans text-xs uppercase tracking-widest">Research Spotlight</span>
+                                </div>
+                                <h4 class="font-serif text-2xl font-bold mb-2">IoT in Operations: Bibliometric Analysis</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4 max-w-2xl">
+                                    I conducted a deep-dive analysis on how Internet of Things (IoT) sensors are reshaping inventory management. The key finding? Technology alone fails. The most successful implementations were those that paired real-time data with experienced human operators to interpret context.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: FUTURE ROADMAP -->
+                <section id="roadmap" class="mb-24 scroll-mt-24">
+                    <div class="flex items-end gap-4 mb-8 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">05</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Future Roadmap: Supervised Autonomy</h3>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-10 shadow-inner">
+                        <h4 class="font-serif text-2xl font-bold text-slate-900 mb-8 text-center">The "Last Mile" Pivot Strategy</h4>
+                        
+                        <div class="space-y-10">
+                            <!-- Phase 1 -->
+                            <div class="flex gap-6 items-start">
+                                <div class="w-24 text-right pt-1 shrink-0">
+                                    <span class="font-bold text-iu-crimson text-xl font-serif">Phase 1</span>
+                                    <span class="block text-xs text-slate-500 font-sans mt-1">0-24 Months</span>
+                                </div>
+                                <div class="border-l-2 border-slate-200 pl-6">
+                                    <h5 class="font-bold text-slate-900 text-lg">Immediate Efficiency</h5>
+                                    <p class="text-slate-600 font-serif text-base mt-1">Deployment of ADAS (Advanced Driver Assistance Systems) and route optimization to reduce fuel waste and driver fatigue.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Phase 2 -->
+                            <div class="flex gap-6 items-start">
+                                <div class="w-24 text-right pt-1 shrink-0">
+                                    <span class="font-bold text-iu-crimson text-xl font-serif">Phase 2</span>
+                                    <span class="block text-xs text-slate-500 font-sans mt-1">24-48 Months</span>
+                                </div>
+                                <div class="border-l-2 border-slate-200 pl-6">
+                                    <h5 class="font-bold text-slate-900 text-lg">Teleoperation</h5>
+                                    <p class="text-slate-600 font-serif text-base mt-1">Remote management of highway convoys. One human operator supervises multiple trucks on simple routes, handling only the complex "edge cases."</p>
+                                </div>
+                            </div>
+
+                            <!-- Phase 3 -->
+                            <div class="flex gap-6 items-start">
+                                <div class="w-24 text-right pt-1 shrink-0">
+                                    <span class="font-bold text-iu-crimson text-xl font-serif">Phase 3</span>
+                                    <span class="block text-xs text-slate-500 font-sans mt-1">48+ Months</span>
+                                </div>
+                                <div class="border-l-2 border-slate-200 pl-6">
+                                    <h5 class="font-bold text-slate-900 text-lg">The Human Pivot</h5>
+                                    <p class="text-slate-600 font-serif text-base mt-1">
+                                        <strong>The Goal:</strong> Long-haul becomes autonomous. Human drivers transition to <strong>"Last Mile Pilots"</strong> local, complex routes that require human finesse. This allows drivers to sleep at home every night.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- DOCUMENTS SECTION -->
+                <section id="documents" class="mb-12 scroll-mt-24">
+                     <div class="flex items-end gap-4 mb-8 border-b-2 border-iu-crimson pb-2">
+                        <span class="text-6xl font-serif text-iu-crimson/20 font-bold -mb-4 leading-none">06</span>
+                        <h3 class="text-2xl font-serif font-bold text-slate-900">Documents</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <!-- RESUME CARD (Paste your Google Drive link here) -->
+                        <a href="https://drive.google.com/file/d/1Jwf413YbTV5mmOZL77Dg9iVMHAcXhfgr/view?usp=drive_link" target="_blank" class="group block p-6 bg-white border border-slate-200 hover:border-iu-crimson transition-all shadow-sm">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-3 bg-iu-crimson/5 rounded-full text-iu-crimson group-hover:bg-iu-crimson group-hover:text-white transition-colors">
+                                     <i data-lucide="file-text" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-iu-crimson transition-colors"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1 font-serif text-lg">Resume</h3>
+                            <p class="text-xs text-slate-500 font-sans uppercase tracking-wide">View PDF</p>
+                        </a>
+                        
+                        <!-- PORTFOLIO CARD (Paste your Google Drive link here) -->
+                        <a href="https://drive.google.com/drive/folders/1hVe4yjKqBA7cc7B8fkFJrF2Yd20a9aOc?usp=drive_link" target="_blank" class="group block p-6 bg-white border border-slate-200 hover:border-iu-crimson transition-all shadow-sm">
+                             <div class="flex justify-between items-start mb-4">
+                                <div class="p-3 bg-iu-crimson/5 rounded-full text-iu-crimson group-hover:bg-iu-crimson group-hover:text-white transition-colors">
+                                     <i data-lucide="folder-open" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-iu-crimson transition-colors"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1 font-serif text-lg">Project Portfolio</h3>
+                            <p class="text-xs text-slate-500 font-sans uppercase tracking-wide">View Case Studies</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <footer class="mt-20 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 uppercase tracking-widest gap-4">
+                    <span>&copy; 2025 Liam Pryor</span>
+                    <span class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Kelley School of Business</span>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
